@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>TOKEN RADAR</div>
+  <div class="top-sub" id="asof"></div>
+</header>
+<main>
+  <section class="hero">
+    <h1>Which pre-token protocol is worth farming next?</h1>
+    <p class="lede">Every protocol below is ranked by the implied value of a token it has not issued yet, derived from the snapshot's own figures — its TVL, its seven-day growth, how long it has run with no token, and what tokens in its category already trade for. Nothing here predicts whether or when a token is issued.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+  <nav class="tabs" id="tabs">
+    <button data-tab="board" class="active">Board</button>
+    <button data-tab="live">Live tokens</button>
+    <button data-tab="how">How the value is built</button>
+  </nav>
+  <section id="view-board" class="view">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+      <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+      <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+      <select id="sort" aria-label="Sort">
+        <option value="implied">Sort: implied value</option>
+        <option value="tvl">Sort: TVL</option>
+        <option value="growth">Sort: 7-day growth</option>
+        <option value="age">Sort: oldest first</option>
+      </select>
+      <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+    </div>
+    <div id="detail"></div>
+    <table class="board">
+      <thead><tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+        <th class="num">Implied value</th><th class="barcol"></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="more"><button id="more">Show more</button><span id="count"></span></div>
+  </section>
+  <section id="view-live" class="view" hidden>
+    <p class="note">These protocols already have a token that trades, so the board shows the market's own value for them — never a model's. They are here so you can see what the board's peer multiples are built from.</p>
+    <table class="board">
+      <thead><tr><th>Protocol</th><th>Category</th><th>Chains</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th></tr></thead>
+      <tbody id="live-rows"></tbody>
+    </table>
+  </section>
+  <section id="view-how" class="view" hidden>
+    <h2>How the value is built</h2>
+    <p>Implied value = TVL × peer multiple × growth × maturity × breadth. Every number below comes from the snapshot itself; no protocol name is ever special-cased.</p>
+    <div class="formula">implied = TVL × peer × (1 + growth × 0.5) × (0.6 + age/1095 × 0.4) × (1 + chains × 0.03)</div>
+    <ul class="defs">
+      <li><b>Peer multiple.</b> The median market-cap-to-TVL ratio of the live-token protocols in the same category, when at least five of them report both figures; otherwise the median across all live-token protocols (shown as the fallback row in the table below). Clamped to 0.05–1.00.</li>
+      <li><b>Growth.</b> The protocol's seven-day TVL change, clamped to −60%…+120%, weighted by 0.5.</li>
+      <li><b>Maturity.</b> 0.6 for a brand-new protocol, rising to 1.0 at three years tracked; unknown listing date counts as one year.</li>
+      <li><b>Breadth.</b> 1.00 on one chain, +0.03 per extra chain, up to 1.12.</li>
+    </ul>
+    <h3>Peer multiples by category</h3>
+    <table class="board small"><thead><tr><th>Category</th><th class="num">Live peers</th><th class="num">Multiple</th><th>How it was set</th></tr></thead><tbody id="peer-rows"></tbody></table>
+    <h3>What counts as pre-token</h3>
+    <p>A protocol is ranked only when its record carries no token at all, and it is not a wrapped, staked or bridged product of a token that already trades, not an exchange, and not a versioned pool. That is the watchlist's own exclusion logic, applied to every protocol alike. The watchlist is the floor, never the ceiling: 158 of the 198 ranked protocols are not on it — 138 below its $50M floor and 20 above it.</p>
+    <p class="note">A protocol that records no token may still have one its DefiLlama record does not carry. Implied value is this entry's own claim about what a token would be worth if the protocol's record stayed as it is — never a prediction that one is issued, and never financial advice.</p>
+  </section>
+  <footer>Data: DefiLlama protocols snapshot, sealed 2026-11-14 · Model radar-2 · No network: this page reads only its own data file.</footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
